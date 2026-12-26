@@ -1,0 +1,55 @@
+services:
+  mock_downstream:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - "uvicorn"
+      - "demo.mock_downstream:app"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "9000"
+    ports:
+      - "9000:9000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2).read()",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+
+  webhook-drift-guard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      mock_downstream:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    volumes:
+      - wguard-data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=2).read()",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  wguard-data:

@@ -1,0 +1,37 @@
+# webhook-drift-guard Docker Compose demo configuration
+# Talks to the mock_downstream service defined in docker-compose.yml.
+
+version: "1"
+database_path: "/data/wguard.db"
+heartbeat_check_interval_seconds: 5.0
+forward_timeout_seconds: 10.0
+max_payload_bytes: 1048576
+allow_private_targets: true
+
+global_alert_webhook_urls:
+  - "http://mock_downstream:9000/alerts"
+
+sources:
+  # Strict mode: breaking schema drift returns 422 and never reaches the AI agent.
+  - id: meta-leads
+    provider: meta
+    target_url: "http://mock_downstream:9000/agent/webhook"
+    fail_open: false
+    max_silence_seconds: 3600
+    alert_on_non_breaking: false
+
+  # Fail-open mode: breaking drift still forwards payloads while firing warning alerts.
+  - id: stripe-payments
+    provider: stripe
+    target_url: "http://mock_downstream:9000/agent/webhook"
+    fail_open: true
+    max_silence_seconds: 1800
+    alert_on_non_breaking: false
+
+  # Short silence threshold for quick dead-pipeline heartbeat demonstrations.
+  - id: gohighlevel-crm
+    provider: gohighlevel
+    target_url: "http://mock_downstream:9000/agent/webhook"
+    fail_open: false
+    max_silence_seconds: 30
+    alert_on_non_breaking: true

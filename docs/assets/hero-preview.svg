@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="webhook-drift-guard live schema diff and heartbeat silence preview">
+  <defs>
+    <linearGradient id="winBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E1A" />
+      <stop offset="100%" stop-color="#0C172A" />
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F1B30" />
+      <stop offset="100%" stop-color="#0B1424" />
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1AEBFF" />
+      <stop offset="100%" stop-color="#2B7FFF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer window frame -->
+  <rect x="8" y="8" width="904" height="404" rx="16" fill="url(#winBg)" stroke="#1E304F" stroke-width="1.5" />
+
+  <!-- macOS title bar -->
+  <path d="M8 24 Q8 8 24 8 L896 8 Q912 8 912 24 L912 46 L8 46 Z" fill="#101A2C" />
+  <line x1="8" y1="46" x2="912" y2="46" stroke="#1E304F" stroke-width="1" />
+
+  <!-- Traffic light dots -->
+  <circle cx="30" cy="27" r="6" fill="#FF5F56" />
+  <circle cx="50" cy="27" r="6" fill="#FFBD2E" />
+  <circle cx="70" cy="27" r="6" fill="#27C93F" />
+
+  <!-- Window title -->
+  <text x="460" y="31" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">
+    webhook-drift-guard  —  Schema Drift &amp; Heartbeat Monitor
+  </text>
+
+  <!-- Right chrome badge -->
+  <rect x="816" y="17" width="76" height="20" rx="10" fill="#102944" stroke="#1AEBFF" stroke-opacity="0.45" stroke-width="1" />
+  <text x="854" y="31" text-anchor="middle" fill="#1AEBFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">
+    LIVE PROXY
+  </text>
+
+  <!-- LEFT CARD: Schema Drift Diff -->
+  <rect x="28" y="66" width="528" height="324" rx="12" fill="url(#cardBg)" stroke="#23375A" stroke-width="1.2" />
+
+  <!-- Left card header -->
+  <rect x="28" y="66" width="528" height="54" rx="12" fill="#132138" />
+  <rect x="28" y="108" width="528" height="12" fill="#132138" />
+  <line x1="28" y1="120" x2="556" y2="120" stroke="#23375A" stroke-width="1" />
+
+  <!-- Source name -->
+  <circle cx="48" cy="87" r="4.5" fill="#FF5F56" />
+  <text x="61" y="92" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">
+    meta-leads
+  </text>
+  <text x="48" y="110" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">
+    POST /ingest/meta-leads  ·  fail_open: false
+  </text>
+
+  <!-- 422 BLOCKED badge -->
+  <rect x="358" y="79" width="110" height="24" rx="6" fill="#3B141E" stroke="#F43F5E" stroke-width="1" />
+  <text x="413" y="95" text-anchor="middle" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">
+    422 BLOCKED
+  </text>
+
+  <!-- Latency pill -->
+  <rect x="476" y="79" width="66" height="24" rx="6" fill="#0B2D3E" stroke="#1AEBFF" stroke-opacity="0.6" stroke-width="1" />
+  <text x="509" y="95" text-anchor="middle" fill="#1AEBFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">
+    0.38ms
+  </text>
+
+  <!-- JSON diff body -->
+  <text x="48" y="146" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">{</text>
+  <text x="62" y="170" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"lead_id": "lead_90422",</text>
+  <text x="62" y="194" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"full_name": "Jordan Rivera",</text>
+
+  <!-- Highlight 1: missing $.email -->
+  <rect x="40" y="206" width="504" height="30" rx="5" fill="#3B141E" fill-opacity="0.65" stroke="#F43F5E" stroke-opacity="0.4" stroke-width="0.9" />
+  <text x="50" y="225" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">-</text>
+  <text x="64" y="225" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"email": &lt;missing required&gt;</text>
+  <text x="534" y="225" text-anchor="end" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">$.email</text>
+
+  <!-- Highlight 2: type mismatch $.budget -->
+  <rect x="40" y="242" width="504" height="30" rx="5" fill="#3A290D" fill-opacity="0.72" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="0.9" />
+  <text x="50" y="261" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">~</text>
+  <text x="64" y="261" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"budget": "$15,000"</text>
+  <text x="534" y="261" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">$.budget: integer -&gt; string</text>
+
+  <!-- Highlight 3: unexpected null $.phone -->
+  <rect x="40" y="278" width="504" height="30" rx="5" fill="#3B141E" fill-opacity="0.55" stroke="#F43F5E" stroke-opacity="0.35" stroke-width="0.9" />
+  <text x="50" y="297" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">!</text>
+  <text x="64" y="297" fill="#FECDD3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"phone": null</text>
+  <text x="534" y="297" text-anchor="end" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">$.phone: unexpected null</text>
+
+  <text x="62" y="328" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">"campaign": "q4_meta_retargeting"</text>
+  <text x="48" y="350" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">}</text>
+
+  <!-- Left card footer -->
+  <line x1="28" y1="360" x2="556" y2="360" stroke="#1E304F" stroke-width="1" />
+  <text x="46" y="379" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+    3 breaking issues detected  ·  downstream AI agent protected
+  </text>
+  <text x="538" y="379" text-anchor="end" fill="#1AEBFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">
+    ALERT SENT
+  </text>
+
+  <!-- RIGHT CARD: Heartbeat Silence Alert -->
+  <rect x="576" y="66" width="316" height="324" rx="12" fill="url(#cardBg)" stroke="#23375A" stroke-width="1.2" />
+
+  <!-- Right card header -->
+  <rect x="576" y="66" width="316" height="54" rx="12" fill="#132138" />
+  <rect x="576" y="108" width="316" height="12" fill="#132138" />
+  <line x1="576" y1="120" x2="892" y2="120" stroke="#23375A" stroke-width="1" />
+
+  <circle cx="596" cy="87" r="4.5" fill="#F43F5E" />
+  <text x="609" y="92" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700">
+    gohighlevel-crm
+  </text>
+  <text x="596" y="110" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">
+    DEAD-PIPELINE HEARTBEAT
+  </text>
+
+  <!-- SILENT pill -->
+  <rect x="814" y="79" width="64" height="24" rx="6" fill="#3B141E" stroke="#F43F5E" stroke-width="1" />
+  <text x="846" y="95" text-anchor="middle" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">
+    SILENT
+  </text>
+
+  <!-- Big silence readout -->
+  <text x="596" y="152" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">
+    TIME SINCE LAST WEBHOOK
+  </text>
+  <text x="596" y="182" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700">
+    SILENT 642s / 300s
+  </text>
+
+  <!-- Silence threshold bar -->
+  <rect x="596" y="196" width="276" height="8" rx="4" fill="#1E293B" />
+  <rect x="596" y="196" width="130" height="8" rx="4" fill="url(#cyanBlue)" />
+  <rect x="726" y="196" width="146" height="8" rx="4" fill="#F43F5E" />
+  <line x1="726" y1="191" x2="726" y2="209" stroke="#F8FAFC" stroke-width="1.5" />
+  <text x="726" y="222" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">
+    max_silence: 300s
+  </text>
+
+  <!-- Heartbeat flatline graph -->
+  <rect x="596" y="232" width="276" height="54" rx="8" fill="#09111E" stroke="#1E304F" stroke-width="1" />
+  <polyline
+    points="608,262 630,262 638,246 646,276 655,254 663,262 690,262 698,244 706,278 715,252 723,262 742,262"
+    fill="none"
+    stroke="#1AEBFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <polyline
+    points="742,262 860,262"
+    fill="none"
+    stroke="#F43F5E"
+    stroke-width="2"
+    stroke-dasharray="5 4"
+    stroke-linecap="round"
+  />
+  <circle cx="742" cy="262" r="3.5" fill="#F43F5E" />
+
+  <!-- Alert payload box -->
+  <rect x="596" y="298" width="276" height="56" rx="8" fill="#101B2F" stroke="#23375A" stroke-width="1" />
+  <text x="608" y="317" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">
+    alert_type: heartbeat_silence
+  </text>
+  <text x="608" y="333" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">
+    severity: critical  ·  deduped: true
+  </text>
+  <text x="608" y="348" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">
+    POST http://mock_downstream:9000/alerts
+  </text>
+
+  <!-- Right card footer -->
+  <line x1="576" y1="360" x2="892" y2="360" stroke="#1E304F" stroke-width="1" />
+  <text x="594" y="379" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">
+    check_interval: 5.0s
+  </text>
+  <text x="874" y="379" text-anchor="end" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">
+    ALERTING
+  </text>
+</svg>
